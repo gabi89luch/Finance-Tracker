@@ -724,14 +724,14 @@ body.no-scroll {
   }
 
   .chart-wrap {
-    height: 12rem;
-    max-height: 60vw;
+    height: 11rem;
+    max-height: 65vw;
   }
 
   .chart-wrap-doughnut {
-    height: 10rem;
-    max-height: 65vw;
-    max-width: 280px;
+    height: 9rem;
+    max-height: 70vw;
+    max-width: 260px;
     margin-left: auto;
     margin-right: auto;
     display: flex;

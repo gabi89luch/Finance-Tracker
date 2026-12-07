@@ -482,14 +482,25 @@ body {
 .chart-wrap {
   position: relative;
   height: 18rem;
+  max-height: 40vw;
 }
 
 .chart-wrap-doughnut {
   height: 16rem;
+  max-height: 45vw;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.chart-wrap-doughnut canvas {
+  max-width: 100%;
+  height: auto;
 }
 
 .chart-wrap-tall {
   height: 20rem;
+  max-height: 50vw;
 }
 
 .chart-empty {
@@ -557,6 +568,22 @@ body.no-scroll {
   overflow: hidden;
 }
 
+/* Mobile sidebar */
+#sidebar.is-open {
+  transform: translateX(0);
+}
+
+/* Ensure sidebar content doesn't overflow */
+#sidebar {
+  display: flex;
+  flex-direction: column;
+}
+
+#sidebar nav {
+  flex: 1;
+  overflow-y: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -564,5 +591,167 @@ body.no-scroll {
     animation: none !important;
     transition: none !important;
     scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile-responsive tweaks */
+@media (max-width: 768px) {
+  .hero-card {
+    padding: 1.5rem;
+  }
+
+  .hero-stat-value {
+    font-size: 1.1rem;
+  }
+
+  .hero-stat-label {
+    font-size: 0.65rem;
+  }
+
+  .chart-wrap {
+    height: 14rem;
+    max-height: 55vw;
+  }
+
+  .chart-wrap-doughnut {
+    height: 12rem;
+    max-height: 60vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chart-wrap-doughnut canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .chart-wrap-tall {
+    height: 16rem;
+    max-height: 65vw;
+  }
+
+  .stat-tile {
+    padding: 1rem 1.25rem;
+  }
+
+  .stat-tile-value {
+    font-size: 1.5rem;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .card-header {
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.6rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .input,
+  .select {
+    padding: 0.5rem 0.7rem;
+    font-size: 0.9rem;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-danger {
+    padding: 0.55rem 1rem;
+    font-size: 0.75rem;
+  }
+
+  .radio-card {
+    padding: 0.45rem 0.8rem;
+    font-size: 0.8rem;
+  }
+
+  .flash {
+    padding: 0.65rem 0.9rem;
+    font-size: 0.8rem;
+  }
+
+  /* Ensure touch targets are at least 44px */
+  button,
+  a.btn-primary,
+  a.btn-secondary,
+  a.btn-danger,
+  .topnav-link,
+  .page-link {
+    min-height: 44px;
+    min-width: 44px;
+  }
+
+  /* Prevent horizontal scrolling on body */
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Stack the budgets table inputs on mobile */
+  .budget-table-input {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-stat {
+    min-width: unset;
+    padding: 0.5rem 0;
+  }
+
+  .hero-stat-value {
+    font-size: 1rem;
+  }
+
+  .stat-tile-value {
+    font-size: 1.3rem;
+  }
+
+  .chart-wrap {
+    height: 12rem;
+    max-height: 60vw;
+  }
+
+  .chart-wrap-doughnut {
+    height: 10rem;
+    max-height: 65vw;
+    max-width: 280px;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .chart-wrap-doughnut canvas {
+    max-width: 100%;
+    height: auto;
+  }
+
+  .table th,
+  .table td {
+    font-size: 0.75rem;
+    padding: 0.5rem 0.4rem;
+  }
+
+  /* When charts stack on very small screens, keep them compact */
+  section.mt-5.grid > article.card {
+    min-height: auto;
   }
 }

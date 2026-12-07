@@ -56,10 +56,16 @@
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17l6-6 4 4 8-8M14 7h7v7"/>
           </svg>
         </span>
-        <span class="hidden text-sm font-semibold text-slate-800 sm:inline">Finance Tracker</span>
+        <span class="text-sm font-semibold text-slate-800">Finance Tracker</span>
       </a>
 
-      <nav class="flex flex-1 items-center gap-1 overflow-x-auto">
+      <a href="/transactions/new" class="md:hidden p-1.5 text-slate-700 hover:text-slate-900 focus:outline-none" aria-label="New transaction">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+      </a>
+
+      <nav class="hidden md:flex flex-1 items-center gap-1">
         <a href="/" class="topnav-link <%= active === 'dashboard' ? 'topnav-active' : '' %>">Dashboard</a>
         <a href="/transactions" class="topnav-link <%= active === 'transactions' ? 'topnav-active' : '' %>">Transactions</a>
         <a href="/budgets" class="topnav-link <%= active === 'budgets' ? 'topnav-active' : '' %>">Budgets</a>
@@ -68,14 +74,44 @@
         <a href="/about" class="topnav-link <%= active === 'about' ? 'topnav-active' : '' %>">About</a>
       </nav>
 
-      <a href="/transactions/new" class="btn-primary btn-sm shrink-0">
-        <svg class="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+      <button id="menuToggle" class="md:hidden p-1.5 text-slate-700 hover:text-slate-900 focus:outline-none" aria-expanded="false" aria-label="Open navigation menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
         </svg>
-        <span class="hidden sm:inline">New</span>
-      </a>
+      </button>
     </div>
   </header>
+
+  <!-- Mobile sidebar navigation -->
+  <div id="sidebarBackdrop" class="fixed inset-0 z-39 hidden bg-black/50 backdrop-blur-sm lg:hidden"></div>
+  <aside id="sidebar" class="fixed inset-y-0 left-0 z-40 w-64 bg-[#F5F0E8] border-r border-slate-900 transform -translate-x-full transition-transform duration-300 lg:hidden">
+    <div class="flex h-14 items-center gap-2 px-4 border-b border-slate-200">
+      <button id="menuClose" class="p-1.5 text-slate-700 hover:text-slate-900 focus:outline-none" aria-label="Close navigation menu">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+        </svg>
+      </button>
+      <a href="/" class="flex items-center gap-2 flex-1">
+        <span class="grid h-7 w-7 place-items-center rounded-md bg-brand-600 text-white">
+          <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 17l6-6 4 4 8-8M14 7h7v7"/>
+          </svg>
+        </span>
+        <span class="text-sm font-semibold text-slate-800">Finance Tracker</span>
+      </a>
+    </div>
+    <nav class="p-4 space-y-1">
+      <a href="/" class="block px-3 py-2 text-sm font-medium rounded-lg <%= active === 'dashboard' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>">Dashboard</a>
+      <a href="/transactions" class="block px-3 py-2 text-sm font-medium rounded-lg <%= active === 'transactions' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>">Transactions</a>
+      <a href="/budgets" class="block px-3 py-2 text-sm font-medium rounded-lg <%= active === 'budgets' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>">Budgets</a>
+      <a href="/accounts" class="block px-3 py-2 text-sm font-medium rounded-lg <%= active === 'accounts' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>">Accounts</a>
+      <a href="/categories" class="block px-3 py-2 text-sm font-medium rounded-lg <%= active === 'categories' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>">Categories</a>
+      <a href="/about" class="block px-3 py-2 text-sm font-medium rounded-lg <%= active === 'about' ? 'bg-slate-100 text-slate-900' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900' %>">About</a>
+    </nav>
+    <div class="mt-auto p-4 border-t border-slate-200">
+      <a href="/transactions/new" class="block w-full px-3 py-2 text-sm font-medium text-center text-white bg-slate-900 rounded-lg hover:bg-slate-800">New transaction</a>
+    </div>
+  </aside>
 
   <main id="main" class="mx-auto w-full max-w-6xl flex-1 px-4 py-8 sm:px-6">
     <%- include('flash') %>

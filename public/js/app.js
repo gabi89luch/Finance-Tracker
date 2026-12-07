@@ -4,6 +4,7 @@
   const sidebar = document.getElementById("sidebar");
   const backdrop = document.getElementById("sidebarBackdrop");
   const menuToggle = document.getElementById("menuToggle");
+  const menuClose = document.getElementById("menuClose");
 
   function setSidebar(open) {
     if (!sidebar || !backdrop || !menuToggle) return;
@@ -17,6 +18,12 @@
   if (menuToggle) {
     menuToggle.addEventListener("click", function () {
       setSidebar(!sidebar.classList.contains("is-open"));
+    });
+  }
+
+  if (menuClose) {
+    menuClose.addEventListener("click", function () {
+      setSidebar(false);
     });
   }
 

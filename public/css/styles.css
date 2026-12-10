@@ -481,8 +481,16 @@ body {
 
 .chart-wrap {
   position: relative;
+  width: 100%;
+  min-width: 0;
   height: 18rem;
   max-height: 40vw;
+}
+
+.chart-wrap canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
 }
 
 .chart-wrap-doughnut {
@@ -495,7 +503,7 @@ body {
 
 .chart-wrap-doughnut canvas {
   max-width: 100%;
-  height: auto;
+  max-height: 100%;
 }
 
 .chart-wrap-tall {
@@ -623,7 +631,7 @@ body.no-scroll {
 
   .chart-wrap-doughnut canvas {
     max-width: 100%;
-    height: auto;
+    max-height: 100%;
   }
 
   .chart-wrap-tall {
@@ -741,7 +749,7 @@ body.no-scroll {
 
   .chart-wrap-doughnut canvas {
     max-width: 100%;
-    height: auto;
+    max-height: 100%;
   }
 
   .table th,

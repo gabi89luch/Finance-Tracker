@@ -1,6 +1,6 @@
 # Finance Tracker
 
-A solo final project for ** Web Application Development** at National College of Ireland.
+A solo final project for **Web Application Development** at National College of Ireland.
 
 Finance Tracker is a server-rendered personal finance application built with Node.js, Express, SQLite, EJS and Chart.js. It stores accounts, categories, transactions and monthly budgets in a relational database, validates every write at three levels, and visualises spending and budget performance in the browser.
 
@@ -16,7 +16,7 @@ Finance Tracker is a server-rendered personal finance application built with Nod
 - Server-side validation for amounts, dates, descriptions, duplicate names and category/type matching
 - SQLite constraints, foreign keys and triggers that enforce the same rules at the storage layer
 - JSON endpoints for the dashboard and a Render health check
-- 27 automated tests with `node:test` and Supertest
+- 28 automated tests with `node:test` and Supertest
 
 ## Requirements
 
@@ -26,14 +26,13 @@ Finance Tracker is a server-rendered personal finance application built with Nod
 ## Local setup
 
 ```bash
-cd "Final Project"
 npm install
 npm start
 ```
 
 Open <http://localhost:3000>.
 
-The database is created and seeded automatically on first start at `data/finance.db`. The seed data is deterministic: 4 accounts, 13 categories, 125 transactions across seven months and 30 budgets.
+The database is created and seeded automatically on first start at `data/finance.db`. The seed data is deterministic: 4 accounts, 13 categories, 131 transactions across seven months and 30 budgets.
 
 If the project is stored on a filesystem that does not support symbolic links (for example some exFAT drives), install with:
 

@@ -188,7 +188,7 @@ test("descriptions are escaped in the HTML", async () => {
       category_id: String(category.id),
     });
 
-  const response = await request(app).get("/transactions");
+  const response = await request(app).get("/transactions?search=%3Cscript%3E");
   assert.equal(response.status, 200);
   assert.ok(!response.text.includes("<script>alert(1)</script>"));
   assert.match(response.text, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);

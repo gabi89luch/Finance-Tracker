@@ -35,6 +35,15 @@ function buildQuery(params) {
   return text ? `?${text}` : "";
 }
 
+function getBudgetTotals(status) {
+  const totals = status.reduce((sum, item) => ({
+    budgetCents: sum.budgetCents + item.budgetCents,
+    spentCents: sum.spentCents + item.spentCents,
+  }), { budgetCents: 0, spentCents: 0 });
+  totals.remainingCents = totals.budgetCents - totals.spentCents;
+  return totals;
+}
+
 function setFlash(req, type, message) {
   req.session.flash = { type, message };
 }
@@ -464,11 +473,7 @@ function createApp(db) {
       ? req.query.month
       : validation.currentMonthKey();
     const status = queries.getBudgetStatus(db, month);
-    const totals = status.reduce((sum, item) => ({
-      budgetCents: sum.budgetCents + item.budgetCents,
-      spentCents: sum.spentCents + item.spentCents,
-    }), { budgetCents: 0, spentCents: 0 });
-    totals.remainingCents = totals.budgetCents - totals.spentCents;
+    const totals = getBudgetTotals(status);
 
     res.render("budgets", {
       title: "Budgets",
@@ -503,11 +508,7 @@ function createApp(db) {
 
     if (Object.keys(errors).length) {
       const status = queries.getBudgetStatus(db, month);
-      const totals = status.reduce((sum, item) => ({
-        budgetCents: sum.budgetCents + item.budgetCents,
-        spentCents: sum.spentCents + item.spentCents,
-      }), { budgetCents: 0, spentCents: 0 });
-      totals.remainingCents = totals.budgetCents - totals.spentCents;
+      const totals = getBudgetTotals(status);
 
       return res.status(422).render("budgets", {
         title: "Budgets",

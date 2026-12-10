@@ -4,6 +4,8 @@ A solo final project for ** Web Application Development** at National College of
 
 Finance Tracker is a server-rendered personal finance application built with Node.js, Express, SQLite, EJS and Chart.js. It stores accounts, categories, transactions and monthly budgets in a relational database, validates every write at three levels, and visualises spending and budget performance in the browser.
 
+> **Demonstration project only:** This application is not intended for production use and must not be used to store or process real financial information. All accounts, transactions, categories and balances are example or sample data intended to demonstrate how a personal finance tracker could work. The app has no authentication and the default SQLite database is local demonstration data.
+
 ## Features
 
 - Dashboard with total balance, monthly income, expenses, net savings and savings rate

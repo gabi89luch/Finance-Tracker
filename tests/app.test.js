@@ -40,6 +40,15 @@ test("dashboard renders key figures, charts and serialised data", async () => {
   assert.match(response.text, /id="trendChart"/);
   assert.match(response.text, /id="dashboard-data"/);
   assert.match(response.text, /Recent transactions/);
+  assert.match(response.text, /Demonstration only - not for production or real financial data/);
+});
+
+test("about page identifies the app as sample demonstration data", async () => {
+  const response = await request(app).get("/about");
+  assert.equal(response.status, 200);
+  assert.match(response.text, /Demonstration notice/);
+  assert.match(response.text, /not intended for production use/);
+  assert.match(response.text, /fictional example data/);
 });
 
 test("dashboard API returns the expected shape", async () => {

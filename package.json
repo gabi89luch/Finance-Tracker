@@ -2,7 +2,7 @@
   "name": "finance-tracker",
   "version": "1.0.0",
   "private": true,
-  "description": "Personal finance tracker built with Node.js, Express, SQLite, EJS and Chart.js for the H6WAD final project.",
+  "description": "Demonstration personal finance tracker built with Node.js, Express, SQLite, EJS and Chart.js for the Web Application Development module final project. Not intended for production or real financial data.",
   "main": "app.js",
   "scripts": {
     "start": "node app.js",

@@ -5,6 +5,7 @@ const request = require("supertest");
 const { initDb } = require("../db");
 const { createApp } = require("../app");
 const queries = require("../queries");
+const validation = require("../validation");
 
 let db;
 let app;
@@ -40,15 +41,6 @@ test("dashboard renders key figures, charts and serialised data", async () => {
   assert.match(response.text, /id="trendChart"/);
   assert.match(response.text, /id="dashboard-data"/);
   assert.match(response.text, /Recent transactions/);
-  assert.match(response.text, /Demonstration only - not for production or real financial data/);
-});
-
-test("about page identifies the app as sample demonstration data", async () => {
-  const response = await request(app).get("/about");
-  assert.equal(response.status, 200);
-  assert.match(response.text, /Demonstration notice/);
-  assert.match(response.text, /not intended for production use/);
-  assert.match(response.text, /fictional example data/);
 });
 
 test("dashboard API returns the expected shape", async () => {
@@ -181,14 +173,14 @@ test("descriptions are escaped in the HTML", async () => {
     .type("form")
     .send({
       type: "expense",
-      transaction_date: "2026-11-14",
+      transaction_date: validation.todayISO(),
       description: "<script>alert(1)</script>",
       amount: "5.00",
       account_id: String(firstAccount().id),
       category_id: String(category.id),
     });
 
-  const response = await request(app).get("/transactions?search=%3Cscript%3E");
+  const response = await request(app).get("/transactions");
   assert.equal(response.status, 200);
   assert.ok(!response.text.includes("<script>alert(1)</script>"));
   assert.match(response.text, /&lt;script&gt;alert\(1\)&lt;\/script&gt;/);

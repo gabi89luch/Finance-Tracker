@@ -369,6 +369,21 @@ function getDashboardData(db, month) {
   };
 }
 
+function getAvailableMonths(db) {
+  const rows = db.prepare(`
+    SELECT DISTINCT substr(transaction_date, 1, 7) AS month
+    FROM transactions
+    ORDER BY month DESC
+  `).all();
+  const months = rows.map((row) => row.month);
+  const current = new Date();
+  for (let offset = 0; offset < 12; offset += 1) {
+    const key = monthKeyOffset(current, -offset);
+    if (months.indexOf(key) === -1) months.push(key);
+  }
+  return months.sort().reverse();
+}
+
 function upsertBudget(db, categoryId, month, amountCents) {
   return db.prepare(`
     INSERT INTO budgets (category_id, month, amount_cents)
@@ -407,6 +422,7 @@ module.exports = {
   getMonthlyTrend,
   getBudgetStatus,
   getDashboardData,
+  getAvailableMonths,
   upsertBudget,
   deleteBudget,
 };

@@ -121,7 +121,7 @@
               <td class="whitespace-nowrap text-slate-500"><%= money(item.spentCents) %></td>
               <td>
                 <label class="sr-only" for="budget-<%= item.id %>">Budget for <%= item.name %></label>
-                <input id="budget-<%= item.id %>" name="budget_<%= item.id %>" type="text" inputmode="decimal" class="input input-sm w-28 <%= errors[item.id] ? 'input-error' : '' %>" value="<%= rawValue %>" placeholder="0.00">
+                <input id="budget-<%= item.id %>" name="budget_<%= item.id %>" type="text" inputmode="decimal" class="input input-sm w-full budget-table-input <%= errors[item.id] ? 'input-error' : '' %>" value="<%= rawValue %>" placeholder="0.00">
                 <% if (errors[item.id]) { %><p class="error-text"><%= errors[item.id] %></p><% } %>
               </td>
               <td class="hidden sm:table-cell">
@@ -142,10 +142,10 @@
       </table>
     </div>
 
-    <div class="mt-4 flex flex-wrap items-center gap-2">
-      <button type="submit" class="btn-primary">Save budgets</button>
-      <a href="/budgets?month=<%= month %>" class="btn-secondary">Reset</a>
-      <a href="/" class="ml-auto text-sm font-semibold text-brand-700 hover:text-brand-800">Back to dashboard</a>
+    <div class="mt-4 flex flex-wrap flex-col sm:flex-row items-center gap-2 sm:items-baseline">
+      <button type="submit" class="btn-primary w-full sm:w-auto">Save budgets</button>
+      <a href="/budgets?month=<%= month %>" class="btn-secondary w-full sm:w-auto">Reset</a>
+      <a href="/" class="ml-auto sm:ml-0 text-sm font-semibold text-brand-700 hover:text-brand-800">Back to dashboard</a>
     </div>
   </form>
 </section>

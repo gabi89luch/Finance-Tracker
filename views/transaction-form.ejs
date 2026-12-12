@@ -68,11 +68,11 @@
       </div>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2 border-t border-slate-700/60 pt-5">
-      <button type="submit" class="btn-primary"><%= mode === 'create' ? 'Add transaction' : 'Save changes' %></button>
-      <a href="/transactions" class="btn-secondary">Cancel</a>
+    <div class="flex flex-wrap flex-col sm:flex-row items-center gap-2 sm:items-baseline border-t border-slate-700/60 pt-5">
+      <button type="submit" class="btn-primary w-full sm:w-auto"><%= mode === 'create' ? 'Add transaction' : 'Save changes' %></button>
+      <a href="/transactions" class="btn-secondary w-full sm:w-auto">Cancel</a>
       <% if (mode === 'edit') { %>
-        <button type="submit" form="deleteTransactionForm" class="btn-danger ml-auto">Delete transaction</button>
+        <button type="submit" form="deleteTransactionForm" class="btn-danger w-full sm:w-auto sm:ml-auto">Delete transaction</button>
       <% } %>
     </div>
   </form>

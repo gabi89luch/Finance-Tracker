@@ -39,10 +39,10 @@
       <% if (errors.colour) { %><p class="error-text"><%= errors.colour %></p><% } %>
     </div>
 
-    <div class="flex flex-wrap items-center gap-2 border-t border-slate-700/60 pt-5">
-      <button type="submit" class="btn-primary">Save changes</button>
-      <a href="/accounts" class="btn-secondary">Cancel</a>
-      <button type="submit" form="deleteAccountForm" class="btn-danger ml-auto">Delete account</button>
+    <div class="flex flex-wrap flex-col sm:flex-row items-center gap-2 sm:items-baseline border-t border-slate-700/60 pt-5">
+      <button type="submit" class="btn-primary w-full sm:w-auto">Save changes</button>
+      <a href="/accounts" class="btn-secondary w-full sm:w-auto">Cancel</a>
+      <button type="submit" form="deleteAccountForm" class="btn-danger w-full sm:w-auto sm:ml-auto">Delete account</button>
     </div>
   </form>
 
